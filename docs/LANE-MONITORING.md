@@ -18,7 +18,18 @@ when diagnosing third-party routing.
 > keep the older "lane" wording; the script prints the messages you are reading
 > about.
 
-## Current verification (2026-11-16)
+## Current verification (2026-12-01)
+
+**Claude Code 2.1.333 / Pi 1.7.0:** Fable 5.2, Opus 5.5, Sonnet 5.5, and
+Haiku 5.5 pass live Pi plain replies and high-effort Bash round-trips. All
+12 checked final-wire Pi requests return HTTP 200 with weekly-window status
+`allowed` and overage status `rejected`. Five native loopback requests match
+the checked fingerprint fields, and native Sonnet 5.5 replies live.
+No paired billing replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live evidence is under
+`/tmp/cc333-check.yfsPfK/`.
+
+## Previous verification (2026-11-16)
 
 **Claude Code 2.1.326 / Pi 1.5.2:** seven native non-auto loopback captures
 and a Sonnet 5.5 Bash continuation match cch, suffix `fc9`, identity,
