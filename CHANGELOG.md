@@ -2,6 +2,27 @@
 
 # Unreleased
 
+### Verification (2026-12-10): Claude Code 2.1.341 / Pi 1.9.0
+
+- Advance the no-install fallback to `2.1.341` and add native suffix vector
+  `0b1`. Installed-version discovery selected `2.1.341` without an override.
+  Signing, betas, identity, credential handling, prompts, and tools are unchanged.
+- Six native `claude -p` loopback requests across Sonnet 5.5, Haiku 5.5,
+  Fable 5.2, and Opus 5.5 match the checked cch, version suffix, Agent SDK
+  identity, model betas, and Stainless headers. They include a Sonnet Bash
+  continuation. Native Sonnet 5.5 also replies live.
+- All four models pass live Pi plain replies and high-effort Bash round-trips.
+  Sonnet 5.5 also passes first-run auth with an empty Pi agent directory,
+  manual compaction, post-compaction recall, and fresh-process resume. All 18
+  final-wire requests in the passing runs verify and return HTTP 200, with
+  weekly-window status `allowed` and overage `rejected`.
+- Three replay pairs of a captured Pi Sonnet 5.5 request returned HTTP 200
+  for both controls. The control did not discriminate; billing attribution
+  remains inconclusive. The tests used isolated homes and Pi agent storage
+  and an existing access token. No live token refresh was forced; temporary
+  credentials were removed. Tests, build, and lint/format pass.
+  Redacted local evidence: `/tmp/cc341-check.qgHPq7/`.
+
 ### Verification (2026-12-01): Claude Code 2.1.333 / Pi 1.7.0
 
 - Advance the no-install fallback to `2.1.333` and add native suffix vector
