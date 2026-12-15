@@ -295,6 +295,41 @@ test("computeVersionSuffix: native 2.1.326 sdk-cli captures", () => {
     )
 })
 
+test("computeVersionSuffix: native 2.1.327 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.327"),
+        "64a",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.329 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.329"),
+        "9b2",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.330 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.330"),
+        "9e1",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.331 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.331"),
+        "61a",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.332 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.332"),
+        "52f",
+    )
+})
+
 test("computeVersionSuffix: native 2.1.333 sdk-cli captures", () => {
     assert.equal(
         computeVersionSuffix("Reply with exactly: OK", "2.1.333"),
@@ -302,10 +337,31 @@ test("computeVersionSuffix: native 2.1.333 sdk-cli captures", () => {
     )
 })
 
+test("computeVersionSuffix: native 2.1.337 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.337"),
+        "662",
+    )
+})
+
 test("computeVersionSuffix: native 2.1.341 sdk-cli captures", () => {
     assert.equal(
         computeVersionSuffix("Reply with exactly: OK", "2.1.341"),
         "0b1",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.347 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.347"),
+        "79d",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.348 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.348"),
+        "3a8",
     )
 })
 

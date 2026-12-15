@@ -18,7 +18,20 @@ when diagnosing third-party routing.
 > keep the older "lane" wording; the script prints the messages you are reading
 > about.
 
-## Current verification (2026-12-10)
+## Current verification (2026-12-15)
+
+**Claude Code 2.1.347 and 2.1.348 / Pi 1.10.0:** Twelve native loopback
+requests across both releases match the checked fingerprint fields, including
+Sonnet 5.5, Haiku 5.5, Fable 5.2, Opus 5.5, and Sonnet Bash continuations. On
+2.1.348, all four models pass live Pi plain replies and high-effort Bash
+round-trips. Sonnet 5.5 also passes clean-start auth, manual compaction,
+post-compaction recall, and fresh-process resume. All 18 final-wire Pi
+requests verify and return HTTP 200 with weekly-window status `allowed` and
+overage status `rejected`. No paired billing replay or live token refresh was
+performed. See [`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted local
+evidence is under `/tmp/cc348-check.BPhCvZ/`.
+
+## Previous verification (2026-12-10)
 
 **Claude Code 2.1.341 / Pi 1.9.0:** Sonnet 5.5, Haiku 5.5, Fable 5.2, and
 Opus 5.5 pass live Pi plain replies and high-effort Bash round-trips. Sonnet
@@ -34,6 +47,17 @@ remains **inconclusive**. No live token refresh was forced. See
 [`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted local evidence is under
 `/tmp/cc341-check.qgHPq7/`.
 
+## Previous verification (2026-12-05)
+
+**Claude Code 2.1.337 / Pi 1.8.0:** Fable 5.2, Opus 5.5, and Sonnet 5.5 pass
+live Pi plain replies and high-effort Bash round-trips. All nine final-wire
+Pi requests verify and return HTTP 200 with weekly-window status `allowed`
+and overage status `rejected`. Five native loopback requests match the checked
+fingerprint fields, and native Sonnet 5.5 replies live. No paired billing
+replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live evidence is under
+`/tmp/cc337-check.kSgjI1/`.
+
 ## Previous verification (2026-12-01)
 
 **Claude Code 2.1.333 / Pi 1.7.0:** Fable 5.2, Opus 5.5, Sonnet 5.5, and
@@ -44,6 +68,61 @@ the checked fingerprint fields, and native Sonnet 5.5 replies live.
 No paired billing replay or live token refresh was performed. See
 [`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live evidence is under
 `/tmp/cc333-check.yfsPfK/`.
+
+## Previous verification (2026-11-25)
+
+**Claude Code 2.1.332 / Pi 1.6.0:** live Pi plain replies and high-effort Bash
+round-trips pass on Opus 5.5, Fable 5.2, Haiku 5.5, and Sonnet 5.5. Sonnet
+5.5 also passes manual compaction, post-compaction recall, and fresh-process
+resume. All 17 checked final-wire Pi requests return HTTP 200 with weekly-window
+status `allowed` and overage status `rejected`. Six native loopback requests
+match the checked fingerprint fields, and native Sonnet 5.5 replies live.
+No paired billing replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live evidence is under
+`/tmp/cc332-check.Zzc3VX/`.
+
+## Previous verification (2026-11-23)
+
+**Claude Code 2.1.331 / Pi 1.6.0:** live Pi replies pass on seven models;
+Opus 5.5, Fable 5.2, Sonnet 5.5, and Haiku 5.5 also pass high-effort Bash
+round-trips. Sonnet 5.5 passes manual compaction and fresh-process resume.
+All 20 checked final-wire Pi requests return HTTP 200 with weekly-window
+status `allowed` and overage status `rejected`. Nine native loopback requests
+match the checked fingerprint fields, and native Sonnet 5.5 replies live.
+No paired billing replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live evidence is under
+`/tmp/cc331-check.SS8GRC/`.
+
+## Previous verification (2026-11-20)
+
+**Claude Code 2.1.329 and 2.1.330 / Pi 1.6.0:** Opus 5.5, Fable 5.2,
+Sonnet 5.5, and Haiku 5.5 pass live Pi replies and high-effort Bash
+round-trips on both releases. Sonnet 5.5 also passes manual compaction and
+fresh-process resume on 2.1.330. All 29 checked final-wire requests return
+HTTP 200 with weekly-window status `allowed` and overage status `rejected`.
+No paired billing replay or live token refresh was performed. These are
+compatibility results, not a new billing attribution measurement. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); evidence without auth headers
+is under `/tmp/cc329-330-check.b1HpGP/`.
+
+## Previous verification (2026-11-18)
+
+**Claude Code 2.1.327 / Pi 1.5.2:** nine native non-auto loopback captures
+match the fork's cch, suffix `64a`, identity, model-specific betas, and
+Stainless headers. Only the no-install fallback and regression vector advance.
+Live Pi replies on seven models, Bash round-trips on Sonnet 5.5 and Fable 5.2,
+fresh-process resume, and manual compaction with post-compaction resume all
+pass. All 18 final-wire requests from the successful runs verify and return
+HTTP 200, including compaction's summarization request. Native Sonnet 5.5 also
+replies live.
+
+Three real-Pi paired replays return HTTP 200 for both controls; weekly windows
+are allowed and overage rejected. The negative control does not discriminate,
+so billing attribution remains **inconclusive**. Extra usage was disabled,
+and rounded weekly usage stayed at 48% overall / 20% Fable. Concurrent use
+and Console credits were not isolated or measured. Live token refresh was
+not tested. See [`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted live
+evidence is under `/tmp/cc327-check.aExsD4/`.
 
 ## Previous verification (2026-11-16)
 

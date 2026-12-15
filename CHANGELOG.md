@@ -2,6 +2,26 @@
 
 # Unreleased
 
+### Verification (2026-12-15): Claude Code 2.1.347 and 2.1.348 / Pi 1.10.0
+
+- Advance the no-install fallback to `2.1.348` and add native suffix vectors
+  `79d` (2.1.347) and `3a8` (2.1.348). Installed-version discovery selected
+  `2.1.348` without an override. Signing, betas, identity, credentials, prompts,
+  and tools are unchanged.
+- Twelve native `claude -p` loopback requests across both releases cover
+  Sonnet 5.5, Haiku 5.5, Fable 5.2, and Opus 5.5, including Sonnet Bash
+  continuations. They match cch, version suffix, Agent SDK identity, model
+  betas, and Stainless headers.
+- All four models pass live Pi plain replies and high-effort Bash round-trips
+  on 2.1.348. Sonnet 5.5 also passes first-run auth with an empty Pi agent
+  directory, manual compaction, post-compaction recall, and fresh-process
+  resume. All 18 final-wire requests verify and return HTTP 200, with
+  weekly-window status `allowed` and overage `rejected`.
+- Live checks used isolated homes, isolated Pi agent storage, and an existing
+  OAuth access token. No live token refresh or paired billing replay was
+  performed; temporary credentials were removed. Tests, build, and lint/format
+  pass. Redacted local evidence: `/tmp/cc348-check.BPhCvZ/`.
+
 ### Verification (2026-12-10): Claude Code 2.1.341 / Pi 1.9.0
 
 - Advance the no-install fallback to `2.1.341` and add native suffix vector
@@ -23,6 +43,23 @@
   credentials were removed. Tests, build, and lint/format pass.
   Redacted local evidence: `/tmp/cc341-check.qgHPq7/`.
 
+### Verification (2026-12-05): Claude Code 2.1.337 / Pi 1.8.0
+
+- Advance the no-install fallback to `2.1.337` and add native suffix vector
+  `662`. Installed-version discovery selected `2.1.337` without an override.
+  No changes to signing algorithms, betas, identity, credentials, or Pi tools.
+- Five native `claude -p` loopback requests across Fable 5.2, Opus 5.5, and
+  Sonnet 5.5, including a Sonnet Bash continuation, match cch, version suffix,
+  Agent SDK identity, model betas, and Stainless headers. Native Sonnet 5.5
+  also replies live.
+- Fable 5.2, Opus 5.5, and Sonnet 5.5 pass live Pi plain replies and high-effort
+  Bash round-trips. All nine final-wire requests verify and return HTTP 200
+  with weekly-window status `allowed` and overage status `rejected`.
+- Live Pi loaded this checkout with isolated home and agent storage and used
+  an existing OAuth access token. Temporary credentials were removed. Live
+  refresh and billing attribution were not tested. Redacted evidence:
+  `/tmp/cc337-check.kSgjI1/`. All 123 tests, build, and lint/format pass.
+
 ### Verification (2026-12-01): Claude Code 2.1.333 / Pi 1.7.0
 
 - Advance the no-install fallback to `2.1.333` and add native suffix vector
@@ -39,6 +76,91 @@
   Temporary credentials were removed. No live token refresh or billing
   attribution test was performed. Evidence: `/tmp/cc333-check.yfsPfK/`.
   Unit tests, build, and lint/format pass.
+
+### Verification (2026-11-25): Claude Code 2.1.332 / Pi 1.6.0
+
+- Advance the no-install fallback to `2.1.332` and add the native suffix
+  regression vector `52f`. Installed-version discovery selected `2.1.332`
+  without an override. Signing, beta mappings, identity, credentials, prompts,
+  and tools are unchanged.
+- Six native `claude -p` loopback requests on Opus 5.5, Fable 5.2, Haiku 5.5,
+  and Sonnet 5.5, including a Sonnet Bash continuation, match the checked
+  cch, version suffix, Agent SDK identity, default-tool beta sets, and
+  Stainless headers. Native Sonnet 5.5 also replies live.
+- All four models pass live Pi plain replies and high-effort Bash round-trips.
+  Sonnet 5.5 also passes manual compaction, post-compaction recall, and
+  fresh-process resume. All 17 final-wire Pi requests verify and return
+  HTTP 200, with weekly-window status `allowed` and overage status `rejected`.
+- Live checks used this checkout, isolated homes and agent storage, and an
+  existing OAuth access token. Temporary credentials were removed. No live
+  refresh or billing attribution test was performed. Evidence:
+  `/tmp/cc332-check.Zzc3VX/`. All 121 tests, build, and lint/format pass.
+
+### Verification (2026-11-23): Claude Code 2.1.331 / Pi 1.6.0
+
+- Advance the no-install fallback to `2.1.331` and record the native suffix
+  regression vector `61a`. Installed-version discovery selected `2.1.331`
+  without an override. No changes to signing algorithms, betas, identity,
+  credential handling, Pi prompts, or tools were needed.
+- Nine native non-interactive `claude -p` loopback requests across seven models,
+  including a Sonnet 5.5 Bash round-trip, match the checked cch, suffix, Agent
+  SDK identity, model-specific betas, and Stainless headers. Native Sonnet 5.5
+  also replied live.
+- Live Pi plain replies pass on Sonnet 5, Opus 5, Fable 5.1, Sonnet 5.5,
+  Opus 5.5, Haiku 5.5, and Fable 5.2. The four newer models also pass
+  high-effort Bash round-trips. Sonnet 5.5 passes manual compaction and
+  fresh-process resume. All 20 checked final-wire Pi requests return HTTP 200.
+- Live verification used this checkout, isolated Pi and Claude homes, and an
+  existing OAuth access token. Temporary auth was removed. No live token
+  refresh was forced, and billing attribution was not tested. Evidence:
+  `/tmp/cc331-check.SS8GRC/`. All 120 tests, build, and lint/format pass.
+
+### Verification (2026-11-20): Claude Code 2.1.329 and 2.1.330 / Pi 1.6.0
+
+- Advance the no-install fallback to `2.1.330` and add native suffix vectors
+  `9b2` (2.1.329) and `9e1` (2.1.330). Installed-version discovery selected
+  each version in isolation, without an override. No signing algorithm, beta,
+  identity, credential lifecycle, prompt, or tool changes.
+- Eighteen native non-auto `claude -p` loopback requests across both releases
+  match the checked cch, suffix, Agent SDK identity, model-specific beta sets,
+  and Stainless headers. They include one Sonnet 5.5 Bash round-trip per
+  release. Native Sonnet 5.5 also replied live on both releases.
+- Live Pi plain replies and high-effort Bash round-trips pass on all four
+  priority models on both releases: Opus 5.5, Fable 5.2, Sonnet 5.5, and
+  Haiku 5.5. Sonnet 5.5 also passes manual compaction and fresh-process
+  resume on 2.1.330. All 29 checked final-wire requests return HTTP 200.
+- Live verification used the checkout, isolated Pi and Claude homes, and an
+  existing OAuth access token. Temporary auth was removed. No live refresh
+  was forced, and billing attribution was not tested. Evidence:
+  `/tmp/cc329-330-check.b1HpGP/`. All 119 tests, build, and lint/format pass.
+
+### Verification (2026-11-18): Claude Code 2.1.327 / Pi 1.5.2
+
+- Advance the no-install fallback to `2.1.327` and add native suffix vector
+  `64a`. Installed-version discovery selected 2.1.327 without an override.
+  No changes to signing algorithms, OAuth betas, credentials, Pi prompts, or
+  tools were needed.
+- Nine native non-auto `claude -p` loopback captures with synthetic OAuth
+  cover seven models and a Sonnet 5.5 Bash round-trip. The checked cch,
+  suffix, Agent SDK identity, model-specific betas, and Stainless headers match.
+  The native continuation includes `cc_prev_req`; full native request
+  equivalence is not claimed.
+- Live Pi plain replies pass on Sonnet 5, Opus 5, Opus 5.5, Fable 5.1,
+  Sonnet 5.5, Haiku 5.5, and Fable 5.2. Sonnet 5.5 and Fable 5.2 Bash
+  round-trips, fresh-process resume, and manual compaction with post-compaction
+  resume all pass. All 18 final-wire captures from the successful runs,
+  including compaction's summarization request, verify and return HTTP 200.
+  Native Sonnet 5.5 also returns the expected live reply.
+- Three paired replays of the real Pi Sonnet 5.5 request return HTTP 200 for
+  both `sdk-cli` and the `cli` + Pi-prompt control. Weekly windows are
+  allowed and overage rejected, but the control does not discriminate; billing
+  attribution remains inconclusive. Extra usage was disabled; rounded weekly
+  usage stayed at 48% overall / 20% Fable. Concurrent use and Console credits
+  were not isolated or measured.
+- Live Pi used this checkout, isolated storage, a fresh existing OAuth
+  access token, and stubbed Keychain access. Temporary auth was removed; live
+  refresh was not forced. Evidence: `/tmp/cc327-check.aExsD4/`.
+  117 tests, build, lint/format, and diff checks pass.
 
 ### Verification (2026-11-16): Claude Code 2.1.326 / Pi 1.5.2
 
