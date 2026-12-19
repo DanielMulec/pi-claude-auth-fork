@@ -18,7 +18,23 @@ when diagnosing third-party routing.
 > keep the older "lane" wording; the script prints the messages you are reading
 > about.
 
-## Current verification (2026-12-15)
+## Current verification (2026-12-19)
+
+**Claude Code 2.1.351, 2.1.352, and 2.1.353 / Pi 1.10.0:** Eighteen native
+loopback requests across all three installed releases match the checked
+fingerprint fields, including Sonnet 5.5, Haiku 5.5, Fable 5.2, Opus 5.5, and
+Sonnet Bash continuations. Headers, body keys, beta order, cch, suffix, Agent
+SDK identity, and Stainless fields match 2.1.348's shape; only native prompts
+and tool descriptions changed. On 2.1.353, all four models pass live Pi plain
+replies and high-effort Bash round-trips. Sonnet 5.5 also passes clean-start
+auth, manual compaction, post-compaction recall, and fresh-process resume. All
+18 final-wire Pi requests verify and return HTTP 200 with weekly-window status
+`allowed_warning` (83%/84% used) and overage status `rejected`. No paired billing
+replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted local evidence is under
+`/tmp/cc353-check.OVA0bU/`.
+
+## Previous verification (2026-12-15)
 
 **Claude Code 2.1.347 and 2.1.348 / Pi 1.10.0:** Twelve native loopback
 requests across both releases match the checked fingerprint fields, including

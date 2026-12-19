@@ -2,6 +2,34 @@
 
 # Unreleased
 
+### Verification (2026-12-19): Claude Code 2.1.351, 2.1.352, and 2.1.353 / Pi 1.10.0
+
+- Advance the no-install fallback to `2.1.353` and add native suffix vectors
+  `843` (2.1.351), `1c0` (2.1.352), and `bdc` (2.1.353). Installed-version
+  discovery selected `2.1.353` without an override. Signing, betas, identity,
+  credentials, Pi prompts, and Pi tools are unchanged. The installed binaries
+  keep the same fingerprint constants; 2.1.352 and 2.1.353 add optional
+  `cc_exact_input` / `cc_scheduled_run` billing fields to the native template,
+  but default sdk-cli traffic does not emit them.
+- Eighteen native `claude -p` loopback requests across all three installed
+  releases cover Sonnet 5.5, Haiku 5.5, Fable 5.2, Opus 5.5, and Sonnet Bash
+  continuations. Headers, body keys, beta order, cch, version suffix, Agent SDK
+  identity, and Stainless headers match 2.1.348's field shape; only native
+  prompt and tool descriptions changed. 2.1.349 and 2.1.350 were not installed
+  locally; the official changelog for 2.1.349-2.1.351 lists no direct
+  first-party OAuth fingerprint change.
+- All four models pass live Pi plain replies and high-effort Bash round-trips
+  on 2.1.353. Sonnet 5.5 also passes clean-start auth with an empty Pi agent
+  directory, manual compaction, post-compaction recall, and fresh-process
+  resume. All 18 final-wire requests verify and return HTTP 200, with
+  weekly-window status `allowed_warning` (83%/84% used, resets in 3h14m) and
+  overage `rejected`.
+- Live checks used isolated homes, isolated Pi agent storage, and an existing
+  OAuth access token with refresh disabled. No live token refresh or paired
+  billing replay was performed; temporary credentials were removed. All 129
+  tests, build, and lint/format pass. Redacted local evidence:
+  `/tmp/cc353-check.OVA0bU/`.
+
 ### Verification (2026-12-15): Claude Code 2.1.347 and 2.1.348 / Pi 1.10.0
 
 - Advance the no-install fallback to `2.1.348` and add native suffix vectors

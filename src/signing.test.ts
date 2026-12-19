@@ -365,6 +365,27 @@ test("computeVersionSuffix: native 2.1.348 sdk-cli captures", () => {
     )
 })
 
+test("computeVersionSuffix: native 2.1.351 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.351"),
+        "843",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.352 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.352"),
+        "1c0",
+    )
+})
+
+test("computeVersionSuffix: native 2.1.353 sdk-cli captures", () => {
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.353"),
+        "bdc",
+    )
+})
+
 test("stainless identity: live 2.1.314 sdk-cli", () => {
     assert.equal(CC_SDK_PACKAGE_VERSION, "0.128.0")
     assert.equal(CC_RUNTIME_VERSION, "v26.12.1")
