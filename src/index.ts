@@ -27,6 +27,7 @@ import {
     discoverClaudeCodeIdentity,
     injectBillingHeader,
 } from "./transforms.ts"
+import { augmentClaudeCodeModels } from "./models.ts"
 
 export {
     getCachedCredentials,
@@ -267,6 +268,14 @@ const extension = async (pi: ExtensionAPI): Promise<void> => {
         getApiKey(credentials: OAuthCreds): string {
             const latest = getCachedCredentials()
             return latest?.accessToken ?? credentials.access
+        },
+
+        // Pi 1.10's catalog predates Opus 5.6 / Sonnet 5.6. Project them from
+        // their 5.5 siblings so they work through Pi's existing Anthropic
+        // provider without patching core Pi; a future catalog that already
+        // lists them is left untouched.
+        modifyModels(models) {
+            return augmentClaudeCodeModels(models)
         },
     }
 

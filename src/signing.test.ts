@@ -386,6 +386,14 @@ test("computeVersionSuffix: native 2.1.353 sdk-cli captures", () => {
     )
 })
 
+test("computeVersionSuffix: native 2.1.354 sdk-cli captures", () => {
+    // Native claude -p 2.1.354, same prompt on all six current models.
+    assert.equal(
+        computeVersionSuffix("Reply with exactly: OK", "2.1.354"),
+        "c9d",
+    )
+})
+
 test("stainless identity: live 2.1.314 sdk-cli", () => {
     assert.equal(CC_SDK_PACKAGE_VERSION, "0.128.0")
     assert.equal(CC_RUNTIME_VERSION, "v26.12.1")
@@ -747,6 +755,34 @@ test("capturedBetasFor: 2.1.287 Sonnet 5.5 gets per-turn and tool-changes", () =
             "mid-conversation-tool-changes-2026-07-01",
         ),
     )
+})
+
+test("capturedBetasFor: 2.1.354 Opus 5.6 and Sonnet 5.6 get both gates", () => {
+    // Native 2.1.354 sdk-cli captures: like 5.5, both new models send
+    // per-turn-control and mid-conversation-tool-changes in wire order.
+    for (const model of [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6",
+        "claude-opus-5-6-20261201",
+        "claude-sonnet-5-6-20261201",
+    ]) {
+        const betas = capturedBetasFor({
+            model,
+            thinkingDisplay: "omitted",
+        })
+        const system = betas.indexOf("prompt-caching-scope-2026-01-05")
+        assert.deepEqual(
+            betas.slice(system, system + 3),
+            [
+                "prompt-caching-scope-2026-01-05",
+                "per-turn-control-2026-07-01",
+                "mid-conversation-tool-changes-2026-07-01",
+            ],
+            model,
+        )
+    }
+    assert.equal(supportsLongContextBeta("claude-opus-5-6"), true)
+    assert.equal(supportsLongContextBeta("claude-sonnet-5-6"), true)
 })
 
 test("capturedBetasFor: 2.1.293 Haiku 5.5 gets per-turn and tool-changes", () => {

@@ -18,7 +18,26 @@ when diagnosing third-party routing.
 > keep the older "lane" wording; the script prints the messages you are reading
 > about.
 
-## Current verification (2026-12-19)
+## Current verification (2026-12-21)
+
+**Claude Code 2.1.354 / Pi 1.10.0:** Eight native loopback requests across
+Opus 5.5, Opus 5.6, Sonnet 5.5, Sonnet 5.6, Haiku 5.5, and Fable 5.2, plus a
+Sonnet 5.6 Bash continuation, match cch, suffix `c9d`, beta order, Agent SDK
+identity, and Stainless headers. The fork now adds the missing
+`per-turn-control-2026-07-01` gate for Opus 5.6 and Sonnet 5.6 and the
+`mid-conversation-tool-changes-2026-07-01` gate for Sonnet 5.6. Opus 5.6 and
+Sonnet 5.6 are registered through Pi's OAuth `modifyModels` hook without
+patching Pi core. All six models pass live Pi plain replies; Opus 5.6 and
+Sonnet 5.6 pass high-effort Bash round-trips; Sonnet 5.6 passes clean-start
+auth, manual compaction, post-compaction recall, and fresh-process resume. All
+16 final-wire Pi requests verify and return HTTP 200 with weekly-window status
+`allowed` (16% overall / 20% Fable before and after) and overage status
+`rejected`. Native 2.1.354 plain replies also pass on all six models. No paired
+billing replay or live token refresh was performed. See
+[`CHANGELOG.md`](../CHANGELOG.md#unreleased); redacted local evidence is under
+`/tmp/cc354-check.JgeCM7/`.
+
+## Previous verification (2026-12-19)
 
 **Claude Code 2.1.351, 2.1.352, and 2.1.353 / Pi 1.10.0:** Eighteen native
 loopback requests across all three installed releases match the checked

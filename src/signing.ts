@@ -98,11 +98,13 @@ export const THINKING_DISPLAY_UPDATES = "updates"
 // set — dontAsk captures do not include it, so it stays off this list.
 // 2.1.293 adds Haiku 5.5: native dontAsk sdk-cli sends both tool changes
 // and per-turn control. Older Haiku models keep their existing gates.
+// 2.1.354 adds Sonnet 5.6 to the tool-change gate (Opus 5/4.8 already match);
+// both Opus 5.6 and Sonnet 5.6 add per-turn control.
 const MID_CONVERSATION_TOOL_CHANGE_MODEL =
-    /^claude-(?:fable-5(?:-1)?|opus-(?:4-8|5)|sonnet-5-5|haiku-5-5)(?:-|$)/
-/** Native sdk-cli through 2.1.325: Fable 5.1/5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5. Not Opus 5 / Sonnet 5. */
+    /^claude-(?:fable-5(?:-1)?|opus-(?:4-8|5)|sonnet-5-(?:5|6)|haiku-5-5)(?:-|$)/
+/** Native sdk-cli through 2.1.354: Fable 5.1/5.2, Opus 5.5/5.6, Sonnet 5.5/5.6, Haiku 5.5. Not Opus 5 / Sonnet 5. */
 const PER_TURN_CONTROL_MODEL =
-    /^claude-(?:fable-5-(?:1|2)|opus-5-5|sonnet-5-5|haiku-5-5)(?:-|$)/
+    /^claude-(?:fable-5-(?:1|2)|opus-5-(?:5|6)|sonnet-5-(?:5|6)|haiku-5-5)(?:-|$)/
 
 /**
  * The Claude Code release this request claims to be.

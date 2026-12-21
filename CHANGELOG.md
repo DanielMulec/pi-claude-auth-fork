@@ -2,6 +2,42 @@
 
 # Unreleased
 
+### Verification (2026-12-21): Claude Code 2.1.354 / Pi 1.10.0
+
+- Advance the no-install fallback to `2.1.354` and add native suffix vector
+  `c9d`. Installed-version discovery selected `2.1.354` without an override.
+  Binary inspection and the signed model catalog show the new Opus 5.6
+  (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`) models (1M context,
+  128K output, effort levels low–max, default medium). The binary keeps the
+  existing `sdk-cli` identity, signing constant, cch seed, Stainless
+  `0.128.0` / `v26.12.1` / `600`, and default request body shape. Existing
+  native tools and tools names are unchanged.
+- Add both new models to the model-gated beta set: 2.1.354 emits
+  `per-turn-control-2026-07-01` for Opus 5.6 and Sonnet 5.6, and
+  `mid-conversation-tool-changes-2026-07-01` for both as well (Sonnet 5.6 was
+  previously outside that gate).
+- Register Opus 5.6 and Sonnet 5.6 in Pi without patching Pi core: the
+  extension's OAuth `modifyModels` projection clones each model from its 5.5
+  sibling when the active catalog lacks it, and leaves native catalog entries
+  untouched if a newer Pi ships them. Verified with an empty agent directory:
+  credential seeding produced `auth.json`, `pi --list-models` showed both new
+  models, and Pi live requests used Pi's existing Anthropic provider.
+- Eight native `claude -p` loopback requests (Opus 5.5/5.6, Sonnet 5.5/5.6,
+  Haiku 5.5, Fable 5.2, plus a Sonnet 5.6 Bash continuation) match cch, suffix,
+  Agent SDK identity, beta order, and Stainless headers. Native 2.1.354 live
+  plain replies pass on all six models.
+- Live Pi plain replies pass on all six models; Opus 5.6 and Sonnet 5.6 pass
+  high-effort Bash round-trips. Sonnet 5.6 also passes clean-start auth,
+  manual compaction, post-compaction recall, and fresh-process resume. All 16
+  final-wire Pi requests verify and return HTTP 200 with weekly-window status
+  `allowed` and overage status `rejected`; weekly usage stayed 16% overall /
+  20% Fable before and after, with extra usage disabled.
+- Live checks used isolated homes, isolated Pi agent storage, and an existing
+  OAuth access token with refresh disabled. No live token refresh or paired
+  billing replay was performed; temporary credentials were removed. All 134
+  tests, build, and lint/format pass. Redacted local evidence:
+  `/tmp/cc354-check.JgeCM7/`.
+
 ### Verification (2026-12-19): Claude Code 2.1.351, 2.1.352, and 2.1.353 / Pi 1.10.0
 
 - Advance the no-install fallback to `2.1.353` and add native suffix vectors
